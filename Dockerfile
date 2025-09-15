@@ -18,6 +18,11 @@ COPY . .
 RUN useradd -m -u 1000 appuser && chown -R appuser:appuser /app
 USER appuser
 
+# Set default PORT if not provided
+ENV PORT=8000
+
+# Expose the port (Railway will override PORT at runtime)
 EXPOSE 8000
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Use the railway_start.py script to handle PORT environment variable properly
+CMD ["python", "railway_start.py"]
