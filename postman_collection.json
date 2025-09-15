@@ -1,0 +1,240 @@
+{
+  "info": {
+    "name": "Code Review Agent API",
+    "description": "Autonomous AI-powered code review system for GitHub pull requests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "task_id",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/",
+          "host": ["{{base_url}}"],
+          "path": [""]
+        },
+        "description": "Basic health check endpoint"
+      },
+      "response": []
+    },
+    {
+      "name": "2. Detailed Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": ["{{base_url}}"],
+          "path": ["health"]
+        },
+        "description": "Detailed health check showing Redis and Celery status"
+      },
+      "response": []
+    },
+    {
+      "name": "3. Start PR Analysis",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Extract task_id from response and set as collection variable",
+              "if (pm.response.code === 200) {",
+              "    const responseJson = pm.response.json();",
+              "    pm.collectionVariables.set('task_id', responseJson.task_id);",
+              "    console.log('Task ID set to:', responseJson.task_id);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"repo_url\": \"https://github.com/octocat/Hello-World\",\n  \"pr_number\": 1\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/analyze-pr",
+          "host": ["{{base_url}}"],
+          "path": ["analyze-pr"]
+        },
+        "description": "Start asynchronous PR analysis. The task_id will be automatically saved for subsequent requests."
+      },
+      "response": []
+    },
+    {
+      "name": "4. Check Task Status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/status/{{task_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["status", "{{task_id}}"]
+        },
+        "description": "Check the status of the analysis task using the task_id from the previous request"
+      },
+      "response": []
+    },
+    {
+      "name": "5. Get Analysis Results",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/results/{{task_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["results", "{{task_id}}"]
+        },
+        "description": "Get detailed analysis results once the task is completed"
+      },
+      "response": []
+    },
+    {
+      "name": "6. Analyze LangGraph PR (Example)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Extract task_id from response and set as collection variable",
+              "if (pm.response.code === 200) {",
+              "    const responseJson = pm.response.json();",
+              "    pm.collectionVariables.set('task_id', responseJson.task_id);",
+              "    console.log('LangGraph Task ID set to:', responseJson.task_id);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"repo_url\": \"https://github.com/langchain-ai/langgraph\",\n  \"pr_number\": 6149\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/analyze-pr",
+          "host": ["{{base_url}}"],
+          "path": ["analyze-pr"]
+        },
+        "description": "Example: Analyze the LangGraph repository PR"
+      },
+      "response": []
+    },
+    {
+      "name": "7. Analyze FastAPI PR (Example)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Extract task_id from response and set as collection variable",
+              "if (pm.response.code === 200) {",
+              "    const responseJson = pm.response.json();",
+              "    pm.collectionVariables.set('task_id', responseJson.task_id);",
+              "    console.log('FastAPI Task ID set to:', responseJson.task_id);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"repo_url\": \"https://github.com/fastapi/fastapi\",\n  \"pr_number\": 12000,\n  \"github_token\": \"your_token_here_optional\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/analyze-pr",
+          "host": ["{{base_url}}"],
+          "path": ["analyze-pr"]
+        },
+        "description": "Example: Analyze FastAPI repository PR with optional GitHub token"
+      },
+      "response": []
+    },
+    {
+      "name": "8. Test Invalid Repository",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"repo_url\": \"https://github.com/nonexistent/repo\",\n  \"pr_number\": 999\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/analyze-pr",
+          "host": ["{{base_url}}"],
+          "path": ["analyze-pr"]
+        },
+        "description": "Test error handling with non-existent repository"
+      },
+      "response": []
+    },
+    {
+      "name": "9. Test Invalid URL Format",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"repo_url\": \"invalid-url\",\n  \"pr_number\": 123\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/analyze-pr",
+          "host": ["{{base_url}}"],
+          "path": ["analyze-pr"]
+        },
+        "description": "Test validation with invalid URL format"
+      },
+      "response": []
+    }
+  ]
+}
