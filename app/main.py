@@ -305,9 +305,15 @@ async def get_task_results(
 
 if __name__ == "__main__":
     import uvicorn
+    import os
+    
+    # Use PORT environment variable for Render
+    port = int(os.getenv("PORT", settings.api_port))
+    host = os.getenv("HOST", settings.api_host)
+    
     uvicorn.run(
         "app.main:app",
-        host=settings.api_host,
-        port=settings.api_port,
-        reload=True
+        host=host,
+        port=port,
+        reload=False  # Disable reload in production
     )
