@@ -1,12 +1,5 @@
 services:
-  # Redis Database
-  - type: redis
-    name: code-review-redis
-    ipAllowList: []
-    plan: starter
-    maxmemoryPolicy: allkeys-lru
-
-  # FastAPI Web Service
+  # FastAPI Web Service (Redis already exists)
   - type: web
     name: code-review-api
     env: python
@@ -16,20 +9,11 @@ services:
     healthCheckPath: /health
     envVars:
       - key: REDIS_URL
-        fromService:
-          type: redis
-          name: code-review-redis
-          property: connectionString
+        value: redis://red-d346mtjuibrs73b5bn50:6379
       - key: CELERY_BROKER_URL
-        fromService:
-          type: redis
-          name: code-review-redis
-          property: connectionString
+        value: redis://red-d346mtjuibrs73b5bn50:6379
       - key: CELERY_RESULT_BACKEND
-        fromService:
-          type: redis
-          name: code-review-redis
-          property: connectionString
+        value: redis://red-d346mtjuibrs73b5bn50:6379
       - key: API_HOST
         value: "0.0.0.0"
       - key: API_PORT
@@ -46,17 +30,8 @@ services:
     startCommand: celery -A app.celery_app worker --loglevel=info --concurrency=2
     envVars:
       - key: REDIS_URL
-        fromService:
-          type: redis
-          name: code-review-redis
-          property: connectionString
+        value: redis://red-d346mtjuibrs73b5bn50:6379
       - key: CELERY_BROKER_URL
-        fromService:
-          type: redis
-          name: code-review-redis
-          property: connectionString
+        value: redis://red-d346mtjuibrs73b5bn50:6379
       - key: CELERY_RESULT_BACKEND
-        fromService:
-          type: redis
-          name: code-review-redis
-          property: connectionString
+        value: redis://red-d346mtjuibrs73b5bn50:6379

@@ -7,7 +7,10 @@ import json
 import time
 
 # Replace with your actual Render URL
-RENDER_URL = "https://your-app-name.onrender.com"
+RENDER_URL = "https://your-app-name.onrender.com"  # Update this with your actual URL
+
+# Test Redis connection specifically
+REDIS_URL = "redis://red-d346mtjuibrs73b5bn50:6379"
 
 def test_render_deployment():
     """Test the deployed application on Render"""
