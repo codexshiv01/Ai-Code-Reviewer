@@ -7,7 +7,7 @@ import json
 import time
 
 # Replace with your actual Render URL
-RENDER_URL = "https://your-app-name.onrender.com"  # Update this with your actual URL
+RENDER_URL = "https://ai-code-reviewer-12hr.onrender.com"
 
 # Test Redis connection specifically
 REDIS_URL = "redis://red-d346mtjuibrs73b5bn50:6379"
