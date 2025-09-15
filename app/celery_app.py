@@ -17,17 +17,4 @@ celery_app.conf.update(
     timezone="UTC",
     enable_utc=True,
     result_expires=3600,  # Results expire after 1 hour
-    # SSL/TLS configuration for Upstash Redis
-    broker_use_ssl={
-        'ssl_cert_reqs': None,
-        'ssl_ca_certs': None,
-        'ssl_certfile': None,
-        'ssl_keyfile': None,
-    },
-    redis_backend_use_ssl={
-        'ssl_cert_reqs': None,
-        'ssl_ca_certs': None,
-        'ssl_certfile': None,
-        'ssl_keyfile': None,
-    }
 )
