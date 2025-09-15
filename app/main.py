@@ -66,13 +66,13 @@ async def startup_event():
     """Initialize application on startup."""
     logger.info("Starting Code Review Agent API")
     
-    # Test Redis connection
+    # Test Redis connection (don't fail if Redis is unavailable)
     try:
         redis_client.ping()
         logger.info("Redis connection established")
     except Exception as e:
-        logger.error(f"Redis connection failed: {e}")
-        raise
+        logger.warning(f"Redis connection failed: {e}")
+        logger.warning("Application will start without Redis - some features may be limited")
 
 
 @app.on_event("shutdown")
@@ -96,14 +96,14 @@ async def health_check():
     """Detailed health check."""
     health_status = {"api": "healthy"}
     
-    # Check Redis
+    # Check Redis (don't fail the health check if Redis is down)
     try:
         redis_client.ping()
         health_status["redis"] = "healthy"
     except Exception as e:
-        health_status["redis"] = f"unhealthy: {e}"
+        health_status["redis"] = f"unhealthy: {str(e)[:100]}"
     
-    # Check Celery
+    # Check Celery (don't fail the health check if Celery is down)
     try:
         # Get active tasks count
         inspect = celery_app.control.inspect()
@@ -111,9 +111,15 @@ async def health_check():
         health_status["celery"] = "healthy"
         health_status["active_tasks"] = len(active_tasks) if active_tasks else 0
     except Exception as e:
-        health_status["celery"] = f"unhealthy: {e}"
+        health_status["celery"] = f"unhealthy: {str(e)[:100]}"
     
     return health_status
+
+
+@app.get("/ping")
+async def ping():
+    """Simple ping endpoint for basic health checks."""
+    return {"status": "ok", "message": "Service is running"}
 
 
 @app.post("/analyze-pr", response_model=TaskResponse)
