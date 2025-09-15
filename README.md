@@ -2,26 +2,6 @@
 
 An autonomous AI-powered code review system that analyzes GitHub pull requests asynchronously and provides structured feedback through a REST API.
 
-## ⚡ Quick Start
-
-```bash
-# 1. Start the system
-docker-compose up --build
-
-# 2. Test the API (in another terminal)
-curl http://localhost:8000/health
-
-# 3. Analyze a PR
-curl -X POST "http://localhost:8000/analyze-pr" \
-  -H "Content-Type: application/json" \
-  -d '{"repo_url": "https://github.com/octocat/Hello-World", "pr_number": 1}'
-
-# 4. Check results (replace with actual task_id)
-curl "http://localhost:8000/results/your-task-id"
-
-# 5. Access API docs
-# Visit: http://localhost:8000/docs
-```
 
 ## 🚀 Features
 
@@ -76,7 +56,7 @@ curl "http://localhost:8000/results/your-task-id"
 
 1. Clone the repository:
 ```bash
-git clone <repository-url>
+git clone https://github.com/codexshiv01/Ai-Code-Reviewer.git
 cd code-review-agent
 ```
 
@@ -133,19 +113,6 @@ celery -A app.celery_app worker --loglevel=info
 | `OLLAMA_BASE_URL` | Ollama server URL | `http://localhost:11434` |
 | `OLLAMA_MODEL` | Ollama model name | `llama2` |
 
-### ### CHANGE THIS #### Configuration Points
-
-The following areas in the code are marked for customization:
-
-1. **Caching Duration** (`app/main.py`):
-   ```python
-   redis_client.setex(cache_key, 3600, json.dumps(result_data))  # Modify cache duration
-   ```
-
-2. **Analysis Rules** (`app/agent/tools.py`):
-   - Add custom code analysis patterns
-   - Modify severity levels
-   - Add language-specific rules
 
 ## 📚 API Documentation
 
@@ -305,18 +272,6 @@ The agent analyzes code for:
 3. Commit your changes (`git commit -m 'Add amazing feature'`)
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## 🆘 Support
-
-For support, please:
-1. Check the [Issues](../../issues) page
-2. Review the API documentation at `/docs`
-3. Check logs in the Docker containers
-4. Verify environment configuration
 
 ## 📊 Monitoring
 
